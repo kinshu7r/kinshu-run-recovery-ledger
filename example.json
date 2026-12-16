@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "id": "read-source",
+      "status": "done",
+      "effect": "read",
+      "receipt": null,
+      "idempotent": true
+    },
+    {
+      "id": "send-client-email",
+      "status": "failed",
+      "effect": "write",
+      "receipt": null,
+      "idempotent": false
+    },
+    {
+      "id": "write-log",
+      "status": "pending",
+      "effect": "write",
+      "receipt": null,
+      "idempotent": true
+    }
+  ]
+}
