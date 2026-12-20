@@ -22,3 +22,29 @@ Give a nonempty ordered `steps` list. Each step has unique `id`, `status` (done,
 Upload the individual skill ZIP in Claude under Customize → Skills. Enable the skill and ask it to perform the workflow described in SKILL.md. Running the bundled script requires a Claude environment with code execution.
 
 Original implementation for Kinshu.ai. Runtime uses the Python standard library. The data and files stay local when the command is run locally.
+
+## Example result
+
+Run `python3 scripts/run.py example.json` from the repository root. The included sample produces this output.
+
+```json
+{
+  "steps": [
+    {
+      "id": "read-source",
+      "action": "skip"
+    },
+    {
+      "id": "send-client-email",
+      "action": "reconcile"
+    },
+    {
+      "id": "write-log",
+      "action": "blocked",
+      "blocked_by": "send-client-email"
+    }
+  ]
+}
+```
+
+[Report a problem or propose a change](CONTRIBUTING.md)
